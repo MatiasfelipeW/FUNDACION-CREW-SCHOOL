@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impacto Global | Donaciones & Voluntariado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset y variables */
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d3748;
+            --accent: #e53e3e;
+            --accent-light: #fed7d7;
+            --gold: #d69e2e;
+            --light: #f7fafc;
+            --dark: #171923;
+            --gray: #718096;
+            --light-gray: #e2e8f0;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--secondary);
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Hero Section con Video/Imagen de fondo */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            z-index: 2;
+            padding: 4rem 2rem;
+            background: rgba(26, 54, 93, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #fff 0%, #d69e2e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: var(--light-gray);
+            font-weight: 300;
+        }
+
+        /* Contador de Impacto */
+        .impact-counter {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .counter-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .counter-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(229, 62, 62, 0.3);
+        }
+
+        .counter-label {
+            font-size: 1rem;
+            color: var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+        }
+
+        /* Sección de Métodos de Pago */
+        .donation-methods {
+            padding: 8rem 2rem;
+            background: var(--light);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Grid de Métodos de Pago */
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .method-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid var(--light-gray);
+        }
+
+        .method-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .method-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #2d3748 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .method-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .method-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .method-body {
+            padding: 2rem;
+        }
+
+        .method-info {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .method-details {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 12px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .method-note {
+            font-size: 0.9rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .method-note i {
+            color: var(--accent);
+        }
+
+        /* Galería de Impacto */
+        .impact-gallery {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 400px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 2rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Voluntariado Section */
+        .volunteer-section {
+            padding: 8rem 2rem;
+            background: white;
+        }
+
+        .volunteer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 4rem auto 0;
+        }
+
+        .volunteer-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--light-gray);
+        }
+
+        .volunteer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .volunteer-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .volunteer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .volunteer-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .volunteer-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .volunteer-list li:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #fff 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, #c53030 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(229, 62, 62, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(229, 62, 62, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .delay-1 { animation-delay: 0.2s; opacity: 0; }
+        .delay-2 { animation-delay: 0.4s; opacity: 0; }
+        .delay-3 { animation-delay: 0.6s; opacity: 0; }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--light-gray);
+        }
+
+        .contact-item i {
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .methods-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .counter-number {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cta-title {
+                font-size: 2.5rem;
+            }
+            
+            .btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+            
+            .impact-counter {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 1rem;
+            }
+            
+            .hero-content {
+                padding: 2rem 1rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .methods-grid,
+            .gallery-grid,
+            .volunteer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary), var(--accent));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--accent), var(--primary));
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content animate-fade-in">
+            <h1 class="hero-title">
+                Transforma Vidas<br>
+                <span style="font-size: 3.5rem; display: block; margin-top: 1rem;">Con Tu Apoyo</span>
+            </h1>
+            <p class="hero-subtitle">
+                Cada donación, cada hora de voluntariado, cada compartir de conocimiento 
+                construye un futuro mejor para miles de personas alrededor del mundo.
+            </p>
+            
+            <div class="impact-counter">
+                <div class="counter-item delay-1 animate-fade-in">
+                    <span class="counter-number" data-count="15420">0</span>
+                    <span class="counter-label">Vidas Impactadas</span>
+                </div>
+                <div class="counter-item delay-2 animate-fade-in">
+                    <span class="counter-number" data-count="248">0</span>
+                    <span class="counter-label">Proyectos Activos</span>
+                </div>
+                <div class="counter-item delay-3 animate-fade-in">
+                    <span class="counter-number" data-count="89">0</span>
+                    <span class="counter-label">Países Alcanzados</span>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#donate" class="btn btn-primary animate-float">
+                    <i class="fas fa-heart"></i>
+                    Donar Ahora
+                </a>
+                <a href="#volunteer" class="btn btn-secondary">
+                    <i class="fas fa-hands-helping"></i>
+                    Ser Voluntario
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Métodos de Donación -->
+    <section class="donation-methods" id="donate">
+        <div class="section-header animate-fade-in">
+            <h2 class="section-title">Donaciones Globales</h2>
+            <p class="section-subtitle">
+                Hemos creado un sistema de donaciones que abarca todo el planeta. 
+                Elige el método más conveniente para ti y sé parte del cambio.
+            </p>
+        </div>
+
+        <div class="methods-grid">
+            <!-- PayPal -->
+            <div class="method-card delay-1 animate-fade-in">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fab fa-paypal"></i>
+                    </div>
+                    <div>
+                        <h3 class="method-name">PayPal Global</h3>
+                        <p style="opacity: 0.8; font-size: 0.9rem;">200+ países</p>
+                    </div>
+                </div>
+                <div class="method-body">
+                    <p class="method-info">Donaciones internacionales instantáneas y seguras.</p>
+                    <div class="method-details">
+                        <strong>Correo:</strong> impacto@global.org<br>
+                        <strong>Enlace:</strong> paypal.me/impactoglobal
+                    </div>
+                    <div class="method-note">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Transacción cifrada y protegida</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transferencias Internacionales -->
+            <div class="method-card delay-2 animate-fade-in">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div>
+                        <h3 class="method-name">Transferencias SWIFT</h3>
+                        <p style="opacity: 0.8; font-size: 0.9rem;">Bancos globales</p>
+                    </div>
+                </div>
+                <div class="method-body">
+                    <p class="method-info">Transferencias directas a nuestra cuenta principal.</p>
+                    <div class="method-details">
+                        <strong>IBAN:</strong> CH93 0076 2011 6238 5295 7<br>
+                        <strong>SWIFT/BIC:</strong> UBSWCHZH80A<br>
+                        <strong>Banco:</strong> UBS Switzerland AG
+                    </div>
+                    <div class="method-note">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Para transferencias internacionales</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USA -->
+            <div class="method-card delay-1 animate-fade-in">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-flag-usa"></i>
+                    </div>
+                    <div>
+                        <h3 class="method-name">Cuenta USA</h3>
+                        <p style="opacity: 0.8; font-size: 0.9rem;">Transferencias domésticas</p>
+                    </div>
+                </div>
+                <div class="method-body">
+                    <p class="method-info">Para donaciones desde Estados Unidos.</p>
+                    <div class="method-details">
+                        <strong>Routing:</strong> 021000021<br>
+                        <strong>Account:</strong> 9876543210<br>
+                        <strong>Bank:</strong> Chase Bank NA<br>
+                        <strong>ACH/Wire disponible</strong>
+                    </div>
+                    <div class="method-note">
+                        <i class="fas fa-bolt"></i>
+                        <span>Procesamiento rápido 24/7</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Europa -->
+            <div class="method-card delay-2 animate-fade-in">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-euro-sign"></i>
+                    </div>
+                    <div>
+                        <h3 class="method-name">Cuenta Europea</h3>
+                        <p style="opacity: 0.8; font-size: 0.9rem;">Zona SEPA</p>
+                    </div>
+                </div>
+                <div class="method-body">
+                    <p class="method-info">Transferencias sin comisión dentro de la UE.</p>
+                    <div class="method-details">
+                        <strong>IBAN:</strong> DE89 3704 0044 0532 0130 00<br>
+                        <strong>BIC:</strong> COBADEFFXXX<br>
+                        <strong>Banco:</strong> Commerzbank AG
+                    </div>
+                    <div class="method-note">
+                        <i class="fas fa-plane"></i>
+                        <span>Transferencias SEPA gratuitas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Latinoamérica -->
+            <div class="method-card delay-1 animate-fade-in">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <div>
+                        <h3 class="method-name">América Latina</h3>
+                        <p style="opacity: 0.8; font-size: 0.9rem;">Múltiples opciones</p>
+                    </div>
+                </div>
+                <div class="method-body">
+                    <p class="method-info">Soluciones específicas para cada país.</p>
+                    <div class="method-details">
+                        <strong>Colombia:</strong> Bancolombia ****1234<br>
+                        <strong>México:</strong> BBVA ****5678<br>
+                        <strong>Argentina:</strong> Santander ****9012<br>
+                        <strong>Chile:</strong> Banco de Chile ****3456
+                    </div>
+                    <div class="method-note">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>+ Apps locales: Nequi, Mercado Pago</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Criptomonedas -->
+            <div class="method-card delay-2 animate-fade-in">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div>
+                        <h3 class="method-name">Criptomonedas</h3>
+                        <p style="opacity: 0.8; font-size: 0.9rem;">Donaciones descentralizadas</p>
+                    </div>
+                </div>
+                <div class="method-body">
+                    <p class="method-info">Tecnología blockchain para máxima transparencia.</p>
+                    <div class="method-details">
+                        <strong>Bitcoin:</strong> bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh<br>
+                        <strong>Ethereum:</strong> 0x71C7656EC7ab88b098defB751B7401B5f6d8976F<br>
+                        <strong>USDT (ERC20):</strong> 0x71C7656EC7ab88b098defB751B7401B5f6d8976F
+                    </div>
+                    <div class="method-note">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Transparencia en tiempo real</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="method-card" style="max-width: 800px; margin: 4rem auto; background: linear-gradient(135deg, var(--primary) 0%, #2d3748 100%); color: white;">
+            <div class="method-body" style="text-align: center; padding: 3rem;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">¿Necesitas ayuda o información adicional?</h3>
+                <p style="margin-bottom: 2rem; opacity: 0.9;">Nuestro equipo está disponible 24/7 para asistirte con tu donación.</p>
+                <a href="mailto:soporte@impactoglobal.org" class="btn btn-primary" style="display: inline-flex;">
+                    <i class="fas fa-headset"></i>
+                    Contactar Soporte
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de Impacto -->
+    <section class="impact-gallery">
+        <div class="section-header animate-fade-in">
+            <h2 class="section-title" style="color: white;">El Impacto de Tu Ayuda</h2>
+            <p class="section-subtitle" style="color: var(--light-gray);">
+                Mira cómo cada donación se transforma en cambios reales y tangibles.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item delay-1 animate-fade-in">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Educación">
+                <div class="gallery-overlay">
+                    <h3 style="color: white; margin-bottom: 0.5rem;">Educación que Transforma</h3>
+                    <p style="color: var(--light-gray);">Más de 5,000 niños reciben educación de calidad gracias a tus donaciones.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item delay-2 animate-fade-in">
+                <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Salud">
+                <div class="gallery-overlay">
+                    <h3 style="color: white; margin-bottom: 0.5rem;">Acceso a Salud</h3>
+                    <p style="color: var(--light-gray);">Clínicas móviles llevan atención médica a comunidades remotas.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item delay-3 animate-fade-in">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Alimentación">
+                <div class="gallery-overlay">
+                    <h3 style="color: white; margin-bottom: 0.5rem;">Seguridad Alimentaria</h3>
+                    <p style="color: var(--light-gray);">Programas de alimentación que combaten la desnutrición infantil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voluntariado -->
+    <section class="volunteer-section" id="volunteer">
+        <div class="section-header animate-fade-in">
+            <h2 class="section-title">Tu Talento Cambia Vidas</h2>
+            <p class="section-subtitle">
+                No solo el dinero transforma realidades. Tu conocimiento, tiempo y energía 
+                son igual de valiosos. Únete a nuestros equipos de voluntarios.
+            </p>
+        </div>
+
+        <div class="volunteer-grid">
+            <div class="volunteer-card delay-1 animate-fade-in">
+                <div class="volunteer-icon">
+                    <i class="fas fa-laptop-medical"></i>
+                </div>
+                <h3 class="volunteer-title">Salud Digital</h3>
+                <p>Consulta médica virtual, apoyo psicológico remoto, desarrollo de protocolos de salud.</p>
+                <ul class="volunteer-list">
+                    <li>Médicos y psicólogos</li>
+                    <li>Desarrolladores de salud tech</li>
+                    <li>Investigadores médicos</li>
+                    <li>Traductores médicos</li>
+                </ul>
+            </div>
+
+            <div class="volunteer-card delay-2 animate-fade-in">
+                <div class="volunteer-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 class="volunteer-title">Educación Global</h3>
+                <p>Clases virtuales, desarrollo curricular, tutorías, creación de contenido educativo.</p>
+                <ul class="volunteer-list">
+                    <li>Profesores y educadores</li>
+                    <li>Diseñadores instruccionales</li>
+                    <li>Tutores de idiomas</li>
+                    <li>Especialistas en e-learning</li>
+                </ul>
+            </div>
+
+            <div class="volunteer-card delay-3 animate-fade-in">
+                <div class="volunteer-icon">
+                    <i class="fas fa-hotel"></i>
+                </div>
+                <h3 class="volunteer-title">Proyectos Hoteleros</h3>
+                <p>Gestión de hoteles comunitarios que financian nuestros programas sociales.</p>
+                <ul class="volunteer-list">
+                    <li>Gestión hotelera</li>
+                    <li>Marketing turístico</li>
+                    <li>Chefs y gastronomía</li>
+                    <li>Recepcionistas bilingües</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-section">
+        <div class="cta-content animate-fade-in">
+            <h2 class="cta-title">El Momento de Actuar es Ahora</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 3rem; opacity: 0.9; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Cada segundo cuenta. Tu decisión hoy puede cambiar el curso de muchas vidas mañana.
+            </p>
+            
+            <div class="cta-buttons">
+                <a href="#donate" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.5rem 4rem;">
+                    <i class="fas fa-donate"></i>
+                    Hacer una Donación
+                </a>
+                <a href="mailto:voluntarios@impactoglobal.org" class="btn btn-secondary" style="font-size: 1.2rem; padding: 1.5rem 4rem;">
+                    <i class="fas fa-user-plus"></i>
+                    Unirse como Voluntario
+                </a>
+            </div>
+
+            <div class="contact-info" style="margin-top: 4rem;">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>contacto@impactoglobal.org</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+1 (555) 123-4567</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-globe"></i>
+                    <span>www.impactoglobal.org</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p style="opacity: 0.7; margin-bottom: 2rem;">
+            Impacto Global © 2024 · Todas las donaciones son fiscalmente deducibles
+        </p>
+        <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 2rem;">
+            <a href="#" style="color: var(--light-gray); text-decoration: none;">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" style="color: var(--light-gray); text-decoration: none;">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" style="color: var(--light-gray); text-decoration: none;">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" style="color: var(--light-gray); text-decoration: none;">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Animación de contadores
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter-number');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const increment = target / speed;
+
+                const updateCount = () => {
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + increment);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+
+                updateCount();
+            });
+        }
+
+        // Observador de intersección
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                    if (entry.target.classList.contains('counter-item')) {
+                        setTimeout(animateCounters, 500);
+                    }
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        // Observar elementos
+        document.querySelectorAll('.delay-1, .delay-2, .delay-3, .animate-fade-in').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Efecto de escritura en el título
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Impacto Global - Plataforma de Donaciones Premium');
+            
+            // Iniciar animación de contadores cuando la página cargue
+            setTimeout(animateCounters, 1000);
+        });
+
+        // Efecto de partículas (opcional)
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.width = '2px';
+            particle.style.height = '2px';
+            particle.style.background = 'rgba(229, 62, 62, 0.5)';
+            particle.style.borderRadius = '50%';
+            particle.style.top = Math.random() * 100 + 'vh';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1';
+            document.body.appendChild(particle);
+
+            const animation = particle.animate([
+                { transform: 'translateY(0px)', opacity: 1 },
+                { transform: 'translateY(-100px)', opacity: 0 }
+            ], {
+                duration: 2000 + Math.random() * 3000,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+            });
+
+            animation.onfinish = () => {
+                particle.remove();
+            };
+        }
+
+        // Crear partículas cada 300ms
+        setInterval(createParticle, 300);
+    </script>
+</body>
+</html>

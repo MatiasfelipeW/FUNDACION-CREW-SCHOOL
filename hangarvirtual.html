@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crew School Aeropuerto - Plataforma Educativa Aeronáutica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky-blue: #87CEEB;
+            --runway-gray: #708090;
+            --airport-yellow: #FFD700;
+            --airplane-white: #F8F9FA;
+            --control-tower: #4682B4;
+            --grass-green: #7CFC00;
+            --warning-red: #FF4500;
+            --dark-blue: #1E3A8A;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, var(--sky-blue) 0%, #B0E0E6 100%);
+            color: var(--dark-blue);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fondo con elementos aeroportuarios */
+        .airport-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+
+        .cloud-1 {
+            width: 120px;
+            height: 40px;
+            top: 15%;
+            left: 10%;
+            box-shadow: 20px 20px 0 0 white, -20px 20px 0 0 white;
+        }
+
+        .cloud-2 {
+            width: 80px;
+            height: 30px;
+            top: 30%;
+            right: 15%;
+            box-shadow: 15px 15px 0 0 white, -15px 15px 0 0 white;
+        }
+
+        .cloud-3 {
+            width: 100px;
+            height: 35px;
+            top: 60%;
+            left: 20%;
+            box-shadow: 18px 18px 0 0 white, -18px 18px 0 0 white;
+        }
+
+        .runway {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: var(--runway-gray);
+            z-index: -1;
+        }
+
+        .runway::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--airport-yellow),
+                var(--airport-yellow) 20px,
+                transparent 20px,
+                transparent 40px
+            );
+            transform: translateY(-50%);
+        }
+
+        .control-tower {
+            position: absolute;
+            bottom: 150px;
+            right: 10%;
+            width: 60px;
+            height: 120px;
+            background: var(--control-tower);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .control-tower::after {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 30px;
+            background: var(--control-tower);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .airplane {
+            position: absolute;
+            width: 80px;
+            height: 40px;
+            background: var(--airplane-white);
+            border-radius: 40px 10px 10px 40px;
+            bottom: 170px;
+            right: 5%;
+            transition: transform 0.5s ease;
+            z-index: 1;
+        }
+
+        .airplane::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 60px;
+            width: 30px;
+            height: 15px;
+            background: var(--airplane-white);
+            clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+        }
+
+        .airplane::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: -15px;
+            width: 30px;
+            height: 15px;
+            background: var(--airplane-white);
+            clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark-blue);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header - Torre de Control */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--airport-yellow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            background: var(--dark-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: planeTakeoff 3s infinite alternate;
+        }
+
+        @keyframes planeTakeoff {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .logo-icon i {
+            color: var(--airport-yellow);
+            font-size: 1.8rem;
+        }
+
+        .logo-text h1 {
+            font-size: 2rem;
+            margin-bottom: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: var(--warning-red);
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--control-tower);
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-blue);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--airport-yellow);
+            color: var(--dark-blue);
+            border-color: var(--dark-blue);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary {
+            background-color: var(--dark-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #152c6e;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: var(--warning-red);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e03c00;
+            transform: translateY(-3px);
+        }
+
+        .btn-accent {
+            background-color: var(--airport-yellow);
+            color: var(--dark-blue);
+        }
+
+        .btn-accent:hover {
+            background-color: #e6c200;
+            transform: translateY(-3px);
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.9rem;
+        }
+
+        /* Hero Section - Pista de Despegue */
+        .hero {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--dark-blue);
+            padding: 80px 0;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin: 50px 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--airport-yellow),
+                var(--airport-yellow) 15px,
+                transparent 15px,
+                transparent 30px
+            );
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Terminal de Vuelos (Cursos) */
+        .flight-terminal {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flight-terminal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 100%;
+            background: var(--airport-yellow);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--warning-red);
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Tablero de Vuelos */
+        .flight-board {
+            background: var(--dark-blue);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            font-family: 'Orbitron', monospace;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .flight-board::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            animation: scan 3s infinite linear;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .flight-board h3 {
+            color: var(--airport-yellow);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .flight-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .flight-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--airport-yellow);
+        }
+
+        .flight-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .flight-info h4 {
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .flight-info p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .flight-status {
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .status-ontime {
+            background-color: var(--grass-green);
+            color: var(--dark-blue);
+        }
+
+        .status-boarding {
+            background-color: var(--airport-yellow);
+            color: var(--dark-blue);
+        }
+
+        .status-delayed {
+            background-color: var(--warning-red);
+            color: white;
+        }
+
+        /* Hangares Interactivos (Cursos) */
+        .hangars-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .hangar {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 3px solid var(--control-tower);
+        }
+
+        .hangar:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .hangar-door {
+            height: 150px;
+            background: linear-gradient(135deg, var(--runway-gray) 0%, #5a6b7a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hangar-door::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 20px,
+                rgba(255, 255, 255, 0.1) 20px,
+                rgba(255, 255, 255, 0.1) 40px
+            );
+        }
+
+        .hangar-door i {
+            font-size: 4rem;
+            color: var(--airport-yellow);
+            z-index: 1;
+        }
+
+        .hangar-content {
+            padding: 20px;
+        }
+
+        .hangar-content h3 {
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+
+        .hangar-content p {
+            margin-bottom: 15px;
+        }
+
+        .hangar-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background: var(--sky-blue);
+            color: var(--dark-blue);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Torre de Control (Calendario) */
+        .control-tower-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 60px;
+            position: relative;
+            border-top: 10px solid var(--control-tower);
+        }
+
+        .radar-screen {
+            width: 100%;
+            height: 300px;
+            background: radial-gradient(circle, #0a1929 0%, #020c1b 100%);
+            border-radius: var(--border-radius);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 3px solid var(--airport-yellow);
+        }
+
+        .radar-line {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #00ff00, transparent);
+            transform-origin: top;
+            animation: radarScan 4s linear infinite;
+        }
+
+        @keyframes radarScan {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .radar-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #00ff00;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff00;
+        }
+
+        /* Pista de Juegos (Área Infantil) */
+        .play-runway {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .play-runway::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255, 215, 0, 0.1) 50%, transparent 60%);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--airport-yellow);
+        }
+
+        .game-card i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--control-tower);
+        }
+
+        /* Sala de Despacho (Reservas) */
+        .dispatch-room {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .dispatch-room::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--warning-red);
+            clip-path: polygon(100% 0, 0 0, 100% 100%);
+            border-radius: 0 var(--border-radius) 0 0;
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--airport-yellow);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--airport-yellow);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--airport-yellow);
+            margin-bottom: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--airport-yellow);
+            color: var(--dark-blue);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: white;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Modales */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 5px solid var(--airport-yellow);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-blue);
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--warning-red);
+            transform: rotate(90deg);
+        }
+
+        /* Avión volador interactivo */
+        .flying-plane {
+            position: fixed;
+            width: 80px;
+            height: 40px;
+            background: white;
+            border-radius: 40px 10px 10px 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-blue);
+            font-size: 1.5rem;
+        }
+
+        .flying-plane::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 60px;
+            width: 30px;
+            height: 15px;
+            background: white;
+            clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+        }
+
+        .flying-plane::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: -15px;
+            width: 30px;
+            height: 15px;
+            background: white;
+            clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
+        }
+
+        /* Juego de aterrizaje */
+        .landing-game {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(to bottom, var(--sky-blue) 70%, var(--grass-green) 30%);
+            border-radius: var(--border-radius);
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+            border: 3px solid var(--control-tower);
+        }
+
+        .runway-strip {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 50px;
+            background: var(--runway-gray);
+        }
+
+        .runway-strip::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--airport-yellow),
+                var(--airport-yellow) 15px,
+                transparent 15px,
+                transparent 30px
+            );
+            transform: translateY(-50%);
+        }
+
+        .plane-control {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hangars-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hangars-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .flight-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 50px 0;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo Aeroportuario -->
+    <div class="airport-background">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="runway"></div>
+        <div class="control-tower"></div>
+        <div class="airplane" id="main-airplane"></div>
+    </div>
+
+    <!-- Avión volador interactivo -->
+    <div class="flying-plane" id="flying-plane" onclick="flyPlane()">
+        <i class="fas fa-plane"></i>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-plane-departure"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Crew <span>School</span> Airport</h1>
+                    <p>Academia Aeronáutica para Niños</p>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active"><i class="fas fa-home"></i> Terminal</a></li>
+                    <li><a href="#hangars"><i class="fas fa-warehouse"></i> Hangares</a></li>
+                    <li><a href="#tower"><i class="fas fa-tower-observation"></i> Torre</a></li>
+                    <li><a href="#runway"><i class="fas fa-gamepad"></i> Pista de Juegos</a></li>
+                    <li><a href="#dispatch"><i class="fas fa-clipboard-list"></i> Despacho</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <button class="btn btn-primary btn-small" onclick="openModal('login-modal')">
+                    <i class="fas fa-sign-in-alt"></i> Abordar
+                </button>
+                <button class="btn btn-secondary btn-small" onclick="openModal('register-modal')">
+                    <i class="fas fa-user-plus"></i> Registro
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2><i class="fas fa-plane"></i> ¡Bienvenidos a la Terminal de Aprendizaje!</h2>
+            <p>Embárcate en una aventura educativa donde cada curso es un vuelo, cada lección un destino y cada logro una nueva altitud. ¡Prepárate para despegar hacia el conocimiento!</p>
+            <button class="btn btn-accent" onclick="scrollToSection('hangars')">
+                <i class="fas fa-plane-departure"></i> Ver Vuelos Disponibles
+            </button>
+        </div>
+    </section>
+
+    <!-- Terminal de Vuelos (Cursos) -->
+    <main class="container">
+        <section class="flight-terminal" id="hangars">
+            <div class="section-title">
+                <h2><i class="fas fa-plane-departure"></i> Tablero de Vuelos Educativos</h2>
+                <p>Selecciona tu destino de aprendizaje</p>
+            </div>
+            
+            <div class="flight-board">
+                <h3><i class="fas fa-tv"></i> TABLERO DE SALIDAS - CREW SCHOOL AIRPORT</h3>
+                <div class="flight-list" id="flight-board">
+                    <!-- Vuelos serán generados por JavaScript -->
+                </div>
+            </div>
+            
+            <div class="hangars-container" id="courses-container">
+                <!-- Hangares/Cursos serán generados por JavaScript -->
+            </div>
+        </section>
+
+        <!-- Torre de Control (Calendario) -->
+        <section class="control-tower-container" id="tower">
+            <div class="section-title">
+                <h2><i class="fas fa-tower-observation"></i> Torre de Control</h2>
+                <p>Monitorea todas las operaciones de aprendizaje</p>
+            </div>
+            
+            <div class="radar-screen" id="radar-screen">
+                <div class="radar-line"></div>
+                <!-- Puntos de radar serán generados por JavaScript -->
+            </div>
+            
+            <div class="calendar-container" id="calendar-container">
+                <!-- Calendario será generado por JavaScript -->
+            </div>
+        </section>
+
+        <!-- Pista de Juegos (Área Infantil) -->
+        <section class="play-runway" id="runway">
+            <div class="section-title">
+                <h2><i class="fas fa-gamepad"></i> Pista de Juegos Interactiva</h2>
+                <p>Zona de entretenimiento y aprendizaje aeronáutico</p>
+            </div>
+            
+            <div class="games-grid">
+                <div class="game-card" onclick="startLandingGame()">
+                    <i class="fas fa-plane-arrival"></i>
+                    <h3>Simulador de Aterrizaje</h3>
+                    <p>Practica aterrizar el avión en la pista con precisión.</p>
+                    <button class="btn btn-primary btn-small">Jugar</button>
+                </div>
+                
+                <div class="game-card" onclick="openFlightSimulator()">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Simulador de Vuelo</h3>
+                    <p>Aprende los controles básicos de un avión virtual.</p>
+                    <button class="btn btn-primary btn-small">Volar</button>
+                </div>
+                
+                <div class="game-card" onclick="openBaggageGame()">
+                    <i class="fas fa-suitcase-rolling"></i>
+                    <h3>Clasificación de Equipaje</h3>
+                    <p>Clasifica el equipaje correctamente antes del vuelo.</p>
+                    <button class="btn btn-primary btn-small">Clasificar</button>
+                </div>
+                
+                <div class="game-card" onclick="openAircraftDesign()">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Diseña tu Avión</h3>
+                    <p>Crea y personaliza tu propio diseño de aeronave.</p>
+                    <button class="btn btn-primary btn-small">Diseñar</button>
+                </div>
+            </div>
+            
+            <!-- Juego de aterrizaje (oculto inicialmente) -->
+            <div id="landing-game-container" style="display: none;">
+                <div class="landing-game" id="landing-game">
+                    <div class="runway-strip"></div>
+                    <div class="plane-control" id="plane-control"></div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <p id="game-instruction">Usa las teclas de flecha para aterrizar el avión en la pista</p>
+                    <p id="game-score">Puntuación: <span id="score-value">0</span></p>
+                    <button class="btn btn-secondary" onclick="closeLandingGame()">Salir del Juego</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sala de Despacho (Reservas) -->
+        <section class="dispatch-room" id="dispatch">
+            <div class="section-title">
+                <h2><i class="fas fa-clipboard-list"></i> Sala de Despacho</h2>
+                <p>Programa tus vuelos de aprendizaje y sesiones especiales</p>
+            </div>
+            
+            <div class="booking-form">
+                <form id="bookingForm" onsubmit="submitFlightPlan(event)">
+                    <div class="form-group">
+                        <label for="flight-type"><i class="fas fa-plane"></i> Tipo de Vuelo:</label>
+                        <select id="flight-type" class="form-control" onchange="updateFlightOptions()" required>
+                            <option value="">Selecciona un tipo de vuelo</option>
+                            <option value="regular">Vuelo Regular (Clase)</option>
+                            <option value="workshop">Vuelo de Entrenamiento (Taller)</option>
+                            <option value="health">Vuelo Médico (Salud)</option>
+                            <option value="psychology">Vuelo de Navegación (Psicología)</option>
+                            <option value="maintenance">Mantenimiento (Profesional)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="flight-date"><i class="fas fa-calendar-alt"></i> Fecha de Despegue:</label>
+                        <input type="date" id="flight-date" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="flight-time"><i class="fas fa-clock"></i> Hora de Salida:</label>
+                        <select id="flight-time" class="form-control" required>
+                            <!-- Opciones serán generadas por JavaScript -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pilot-name"><i class="fas fa-user"></i> Nombre del Piloto (Estudiante):</label>
+                        <input type="text" id="pilot-name" class="form-control" placeholder="Nombre completo del piloto" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="flight-notes"><i class="fas fa-sticky-note"></i> Notas de Vuelo:</label>
+                        <textarea id="flight-notes" class="form-control" rows="3" placeholder="Información adicional para el control de tráfico aéreo"></textarea>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Enviar Plan de Vuelo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>Crew School Airport</h3>
+                    <p>Plataforma educativa aeronáutica diseñada para despegar la imaginación y el conocimiento de los niños hacia nuevas altitudes.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Destinos (Enlaces)</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#home" style="color: white; text-decoration: none;"><i class="fas fa-home"></i> Terminal Principal</a></li>
+                        <li><a href="#hangars" style="color: white; text-decoration: none;"><i class="fas fa-warehouse"></i> Hangares de Cursos</a></li>
+                        <li><a href="#tower" style="color: white; text-decoration: none;"><i class="fas fa-tower-observation"></i> Torre de Control</a></li>
+                        <li><a href="#runway" style="color: white; text-decoration: none;"><i class="fas fa-gamepad"></i> Pista de Juegos</a></li>
+                        <li><a href="#dispatch" style="color: white; text-decoration: none;"><i class="fas fa-clipboard-list"></i> Sala de Despacho</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto ATC</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Aeropuerto Crew School, Pista 09/27</p>
+                    <p><i class="fas fa-phone"></i> Frecuencia: 118.7 MHz</p>
+                    <p><i class="fas fa-envelope"></i> contacto@crewschoolairport.com</p>
+                    <p><i class="fas fa-clock"></i> Operaciones: 06:00 - 22:00 ZULU</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Crew School Airport. Todos los derechos reservados. | Altitud: 1000ft | Rumbo: 270°</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modales -->
+    <!-- Modal de Login -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('login-modal')">&times;</span>
+            <h2 style="color: var(--dark-blue); text-align: center; margin-bottom: 25px;"><i class="fas fa-sign-in-alt"></i> Abordaje</h2>
+            
+            <form onsubmit="loginUser(event)">
+                <div class="form-group">
+                    <label for="login-callsign">Indicativo de Llamada:</label>
+                    <input type="text" id="login-callsign" class="form-control" placeholder="Tu indicativo o email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-squawk">Código SQUAWK:</label>
+                    <input type="password" id="login-squawk" class="form-control" placeholder="Tu código de acceso" required>
+                </div>
+                
+                <div style="text-align: center; margin-top: 25px;">
+                    <button type="submit" class="btn btn-primary">Solicitar Despegue</button>
+                </div>
+            </form>
+            
+            <p style="text-align: center; margin-top: 20px;">
+                ¿No tienes licencia? <a href="#" onclick="closeModal('login-modal'); openModal('register-modal');" style="color: var(--dark-blue); font-weight: bold;">Obtén tu licencia aquí</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('register-modal')">&times;</span>
+            <h2 style="color: var(--dark-blue); text-align: center; margin-bottom: 25px;"><i class="fas fa-user-plus"></i> Obtener Licencia de Piloto</h2>
+            
+            <form onsubmit="registerUser(event)">
+                <div class="form-group">
+                    <label for="register-pilot">Nombre del Piloto:</label>
+                    <input type="text" id="register-pilot" class="form-control" placeholder="Nombre completo del piloto" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-callsign">Indicativo de Llamada:</label>
+                    <input type="text" id="register-callsign" class="form-control" placeholder="Elige tu indicativo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-squawk">Código SQUAWK:</label>
+                    <input type="password" id="register-squawk" class="form-control" placeholder="Crea un código seguro" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-license">Tipo de Licencia:</label>
+                    <select id="register-license" class="form-control" required>
+                        <option value="">Selecciona tu licencia</option>
+                        <option value="student">Piloto Estudiante</option>
+                        <option value="copilot">Copiloto (Padre/Tutor)</option>
+                    </select>
+                </div>
+                
+                <div style="text-align: center; margin-top: 25px;">
+                    <button type="submit" class="btn btn-primary">Obtener Licencia</button>
+                </div>
+            </form>
+            
+            <p style="text-align: center; margin-top: 20px;">
+                ¿Ya tienes licencia? <a href="#" onclick="closeModal('register-modal'); openModal('login-modal');" style="color: var(--dark-blue); font-weight: bold;">Solicita despegue aquí</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal de Juego de Aterrizaje -->
+    <div id="landing-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('landing-modal')">&times;</span>
+            <div id="landing-game-modal-content">
+                <!-- Contenido del juego se cargará aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de la plataforma aeroportuaria
+        const flights = [
+            {id: 1, code: "CSA101", destination: "Matemáticas Aeroespaciales", gate: "Hangar A1", status: "boarding", time: "09:00", type: "math"},
+            {id: 2, code: "CSA202", destination: "Física de Vuelo", gate: "Hangar B2", status: "ontime", time: "11:00", type: "science"},
+            {id: 3, code: "CSA303", destination: "Diseño de Aeronaves", gate: "Hangar C3", status: "delayed", time: "13:00", type: "art"},
+            {id: 4, code: "CSA404", destination: "Inglés Aeronáutico", gate: "Hangar D4", status: "boarding", time: "15:00", type: "language"},
+            {id: 5, code: "CSA505", destination: "Meteorología", gate: "Hangar E5", status: "ontime", time: "10:00", type: "science"},
+            {id: 6, code: "CSA606", destination: "Control de Tráfico Aéreo", gate: "Torre Principal", status: "boarding", time: "14:00", type: "workshop"}
+        ];
+
+        const courses = [
+            {id: 1, name: "Matemáticas Aeroespaciales", category: "math", description: "Aprende matemáticas calculando trayectorias de vuelo y consumo de combustible.", duration: "12 semanas", age: "8-12 años", icon: "fas fa-calculator", color: "#1E3A8A"},
+            {id: 2, name: "Física de Vuelo", category: "science", description: "Descubre los principios físicos que permiten a los aviones volar.", duration: "10 semanas", age: "9-13 años", icon: "fas fa-wind", color: "#4682B4"},
+            {id: 3, name: "Diseño de Aeronaves", category: "art", description: "Crea y diseña tus propios aviones con principios de aerodinámica.", duration: "8 semanas", age: "7-11 años", icon: "fas fa-plane", color: "#708090"},
+            {id: 4, name: "Inglés Aeronáutico", category: "language", description: "Aprende el vocabulario esencial para comunicarte en aviación.", duration: "16 semanas", age: "10-14 años", icon: "fas fa-language", color: "#87CEEB"},
+            {id: 5, name: "Meteorología para Pilotos", category: "science", description: "Interpreta mapas del tiempo y pronósticos para vuelos seguros.", duration: "6 semanas", age: "8-12 años", icon: "fas fa-cloud-sun", color: "#20B2AA"},
+            {id: 6, name: "Control de Tráfico Aéreo", category: "workshop", description: "Simula ser controlador aéreo y dirige el tráfico en el aeropuerto.", duration: "8 semanas", age: "10-14 años", icon: "fas fa-tower-observation", color: "#FF4500"},
+            {id: 7, name: "Historia de la Aviación", category: "history", description: "Conoce la evolución de los aviones desde los hermanos Wright hasta hoy.", duration: "6 semanas", age: "9-13 años", icon: "fas fa-history", color: "#7CFC00"},
+            {id: 8, name: "Seguridad en Vuelo", category: "workshop", description: "Aprende procedimientos de seguridad y emergencia en aeronaves.", duration: "4 semanas", age: "8-12 años", icon: "fas fa-shield-alt", color: "#FFD700"}
+        ];
+
+        const calendarEvents = [
+            {date: "2023-06-05", title: "Matemáticas Aeroespaciales", time: "9:00 AM", type: "math"},
+            {date: "2023-06-05", title: "Taller de Diseño", time: "11:00 AM", type: "art"},
+            {date: "2023-06-07", title: "Física de Vuelo", time: "2:00 PM", type: "science"},
+            {date: "2023-06-08", title: "Inglés Aeronáutico", time: "4:00 PM", type: "language"},
+            {date: "2023-06-12", title: "Control de Tráfico", time: "10:00 AM", type: "workshop"},
+            {date: "2023-06-14", title: "Meteorología", time: "3:00 PM", type: "science"},
+            {date: "2023-06-15", title: "Seguridad en Vuelo", time: "2:00 PM", type: "workshop"},
+            {date: "2023-06-19", title: "Historia de la Aviación", time: "9:00 AM", type: "history"},
+            {date: "2023-06-21", title: "Simulador de Vuelo", time: "10:00 AM", type: "workshop"},
+            {date: "2023-06-22", title: "Taller de Diseño", time: "11:00 AM", type: "art"},
+            {date: "2023-06-26", title: "Matemáticas Aeroespaciales", time: "1:00 PM", type: "math"},
+            {date: "2023-06-28", title: "Control de Tráfico", time: "3:00 PM", type: "workshop"}
+        ];
+
+        // Variables globales
+        let currentMonth = 5; // Junio (0-indexed)
+        let currentYear = 2023;
+        let planePosition = {x: 50, y: 50};
+        let gameActive = false;
+        let landingScore = 0;
+        let radarDots = [];
+
+        // Inicialización cuando el DOM está listo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar tablero de vuelos
+            renderFlightBoard();
+            
+            // Inicializar hangares de cursos
+            renderCourses();
+            
+            // Inicializar calendario
+            renderCalendar();
+            
+            // Inicializar radar
+            generateRadarDots();
+            renderRadar();
+            
+            // Inicializar opciones de reserva
+            updateFlightOptions();
+            
+            // Configurar fecha mínima para reservas
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('flight-date').min = today;
+            
+            // Configurar navegación suave
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    scrollToSection(targetId);
+                    
+                    // Actualizar enlace activo
+                    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Configurar avión volador
+            setupFlyingPlane();
+            
+            // Configurar juego de aterrizaje
+            setupLandingGame();
+            
+            // Animar el avión principal
+            animateMainPlane();
+        });
+
+        // Tablero de vuelos
+        function renderFlightBoard() {
+            const flightBoard = document.getElementById('flight-board');
+            flightBoard.innerHTML = '';
+            
+            flights.forEach(flight => {
+                const flightItem = document.createElement('div');
+                flightItem.className = 'flight-item';
+                flightItem.innerHTML = `
+                    <div class="flight-info">
+                        <h4>${flight.code} - ${flight.destination}</h4>
+                        <p>Puerta: ${flight.gate} • Salida: ${flight.time}</p>
+                    </div>
+                    <div class="flight-status status-${flight.status}">
+                        ${getStatusText(flight.status)}
+                    </div>
+                `;
+                flightBoard.appendChild(flightItem);
+            });
+        }
+
+        function getStatusText(status) {
+            switch(status) {
+                case 'boarding': return 'ABORDANDO';
+                case 'ontime': return 'A TIEMPO';
+                case 'delayed': return 'RETRASADO';
+                default: return 'PROGRAMADO';
+            }
+        }
+
+        // Hangares/Cursos
+        function renderCourses() {
+            const container = document.getElementById('courses-container');
+            container.innerHTML = '';
+            
+            courses.forEach(course => {
+                const hangar = document.createElement('div');
+                hangar.className = 'hangar';
+                hangar.innerHTML = `
+                    <div class="hangar-door" style="background: linear-gradient(135deg, ${course.color} 0%, ${darkenColor(course.color, 20)} 100%)">
+                        <i class="${course.icon}"></i>
+                    </div>
+                    <div class="hangar-content">
+                        <h3>${course.name}</h3>
+                        <p>${course.description}</p>
+                        <div class="hangar-tags">
+                            <span class="tag">${course.duration}</span>
+                            <span class="tag">${course.age}</span>
+                            <span class="tag">${getCategoryName(course.category)}</span>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-primary btn-small" onclick="boardFlight(${course.id})">
+                                <i class="fas fa-plane"></i> Abordar
+                            </button>
+                            <button class="btn btn-accent btn-small" onclick="viewFlightDetails(${course.id})">
+                                <i class="fas fa-info-circle"></i> Detalles
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(hangar);
+            });
+        }
+
+        function darkenColor(color, percent) {
+            // Simplificación para colores HEX
+            return color; // En una implementación real, oscurecería el color
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                'math': 'Matemáticas',
+                'science': 'Ciencias',
+                'art': 'Arte/Diseño',
+                'language': 'Idiomas',
+                'workshop': 'Taller',
+                'history': 'Historia'
+            };
+            return categories[category] || category;
+        }
+
+        // Calendario
+        function renderCalendar() {
+            const container = document.getElementById('calendar-container');
+            
+            // Mes actual para mostrar
+            const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", 
+                               "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+            
+            let calendarHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3><i class="fas fa-calendar-alt"></i> ${monthNames[currentMonth]} ${currentYear}</h3>
+                    <div>
+                        <button class="btn btn-small btn-primary" onclick="changeMonth(-1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="btn btn-small btn-primary" onclick="changeMonth(1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div style="background: white; border-radius: var(--border-radius); padding: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-weight: bold; margin-bottom: 10px; border-bottom: 2px solid var(--runway-gray); padding-bottom: 10px;">
+                        <div>DOM</div><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div>
+                    </div>
+                    <div id="calendar-days" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;">
+                        <!-- Días del mes se generarán aquí -->
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = calendarHTML;
+            
+            // Generar días del calendario
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            const lastDay = new Date(currentYear, currentMonth + 1, 0);
+            const startingDay = firstDay.getDay();
+            const totalDays = lastDay.getDate();
+            
+            const daysContainer = document.getElementById('calendar-days');
+            daysContainer.innerHTML = '';
+            
+            // Días vacíos al inicio
+            for (let i = 0; i < startingDay; i++) {
+                daysContainer.innerHTML += '<div style="height: 60px; background: #f8f9fa; border-radius: 5px;"></div>';
+            }
+            
+            // Días del mes
+            for (let day = 1; day <= totalDays; day++) {
+                const dateStr = `${currentYear}-${(currentMonth + 1).toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+                const dayEvents = calendarEvents.filter(event => event.date === dateStr);
+                
+                let dayHTML = `<div style="height: 60px; padding: 5px; border-radius: 5px; background: ${isToday(day) ? 'rgba(255, 215, 0, 0.2)' : 'white'}; border: 2px solid ${isToday(day) ? 'var(--airport-yellow)' : '#f0f0f0'};">`;
+                dayHTML += `<div style="font-weight: bold; margin-bottom: 3px;">${day}</div>`;
+                
+                dayEvents.forEach(event => {
+                    let eventColor = getEventColor(event.type);
+                    dayHTML += `<div style="font-size: 0.7rem; background: ${eventColor}; color: white; padding: 2px 5px; border-radius: 3px; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${event.title}</div>`;
+                });
+                
+                dayHTML += '</div>';
+                daysContainer.innerHTML += dayHTML;
+            }
+        }
+
+        function isToday(day) {
+            const today = new Date();
+            return today.getDate() === day && today.getMonth() === currentMonth && today.getFullYear() === currentYear;
+        }
+
+        function getEventColor(type) {
+            switch(type) {
+                case 'math': return '#1E3A8A';
+                case 'science': return '#4682B4';
+                case 'art': return '#708090';
+                case 'language': return '#87CEEB';
+                case 'workshop': return '#FF4500';
+                case 'history': return '#7CFC00';
+                default: return '#FFD700';
+            }
+        }
+
+        function changeMonth(direction) {
+            currentMonth += direction;
+            
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            } else if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            
+            renderCalendar();
+        }
+
+        // Radar interactivo
+        function generateRadarDots() {
+            radarDots = [];
+            for (let i = 0; i < 12; i++) {
+                radarDots.push({
+                    x: Math.random() * 80 + 10,
+                    y: Math.random() * 80 + 10,
+                    speedX: (Math.random() - 0.5) * 2,
+                    speedY: (Math.random() - 0.5) * 2
+                });
+            }
+        }
+
+        function renderRadar() {
+            const radarScreen = document.getElementById('radar-screen');
+            
+            // Limpiar puntos anteriores (excepto la línea de radar)
+            const existingDots = document.querySelectorAll('.radar-dot');
+            existingDots.forEach(dot => {
+                if (dot.parentElement === radarScreen) {
+                    radarScreen.removeChild(dot);
+                }
+            });
+            
+            // Crear nuevos puntos
+            radarDots.forEach((dot, index) => {
+                const dotElement = document.createElement('div');
+                dotElement.className = 'radar-dot';
+                dotElement.style.left = `${dot.x}%`;
+                dotElement.style.top = `${dot.y}%`;
+                dotElement.title = `Vuelo CSA${100 + index}`;
+                
+                radarScreen.appendChild(dotElement);
+            });
+            
+            // Animar los puntos
+            requestAnimationFrame(animateRadarDots);
+        }
+
+        function animateRadarDots() {
+            radarDots.forEach(dot => {
+                // Mover punto
+                dot.x += dot.speedX;
+                dot.y += dot.speedY;
+                
+                // Rebotar en los bordes
+                if (dot.x < 5 || dot.x > 95) dot.speedX *= -1;
+                if (dot.y < 5 || dot.y > 95) dot.speedY *= -1;
+                
+                // Mantener dentro del radar
+                dot.x = Math.max(5, Math.min(95, dot.x));
+                dot.y = Math.max(5, Math.min(95, dot.y));
+            });
+            
+            renderRadar();
+        }
+
+        // Avión volador interactivo
+        function setupFlyingPlane() {
+            const plane = document.getElementById('flying-plane');
+            
+            // Posición inicial aleatoria
+            plane.style.top = `${Math.random() * 80 + 10}%`;
+            plane.style.left = `${Math.random() * 80 + 10}%`;
+            
+            // Hacer que el avión se mueva lentamente
+            setInterval(() => {
+                if (!plane.classList.contains('flying')) {
+                    const currentTop = parseFloat(plane.style.top);
+                    const currentLeft = parseFloat(plane.style.left);
+                    
+                    const newTop = currentTop + (Math.random() - 0.5) * 2;
+                    const newLeft = currentLeft + (Math.random() - 0.5) * 2;
+                    
+                    plane.style.top = `${Math.max(5, Math.min(95, newTop))}%`;
+                    plane.style.left = `${Math.max(5, Math.min(95, newLeft))}%`;
+                }
+            }, 2000);
+        }
+
+        function flyPlane() {
+            const plane = document.getElementById('flying-plane');
+            plane.classList.add('flying');
+            
+            // Animación de vuelo
+            plane.style.transition = 'all 3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            plane.style.top = '5%';
+            plane.style.left = '100%';
+            plane.style.transform = 'rotate(30deg)';
+            
+            // Restablecer después de la animación
+            setTimeout(() => {
+                plane.style.transition = 'none';
+                plane.style.top = `${Math.random() * 80 + 10}%`;
+                plane.style.left = '-100px';
+                plane.style.transform = 'rotate(0deg)';
+                
+                // Volver a animar hacia la pantalla
+                setTimeout(() => {
+                    plane.style.transition = 'all 2s ease-in-out';
+                    plane.style.left = `${Math.random() * 80 + 10}%`;
+                    
+                    setTimeout(() => {
+                        plane.classList.remove('flying');
+                    }, 2000);
+                }, 100);
+            }, 3000);
+            
+            // Sonido de avión (simulado con alerta)
+            setTimeout(() => {
+                // En un sitio real, aquí se reproduciría un sonido
+                console.log("Sonido de avión: Vroooom!");
+            }, 500);
+        }
+
+        // Animación del avión principal
+        function animateMainPlane() {
+            const plane = document.getElementById('main-airplane');
+            let direction = 1;
+            
+            setInterval(() => {
+                const currentRight = parseFloat(plane.style.right || '5');
+                let newRight = currentRight + direction * 0.5;
+                
+                if (newRight > 80 || newRight < 5) {
+                    direction *= -1;
+                    plane.style.transform = direction > 0 ? 'scaleX(1)' : 'scaleX(-1)';
+                }
+                
+                plane.style.right = `${newRight}%`;
+            }, 100);
+        }
+
+        // Juego de aterrizaje
+        function setupLandingGame() {
+            document.addEventListener('keydown', handleLandingGameKey);
+        }
+
+        function startLandingGame() {
+            gameActive = true;
+            landingScore = 0;
+            planePosition = {x: 50, y: 20};
+            
+            // Mostrar juego
+            document.getElementById('landing-game-container').style.display = 'block';
+            
+            // Ocultar otros juegos
+            document.querySelectorAll('.game-card').forEach(card => {
+                card.style.display = 'none';
+            });
+            
+            updatePlanePosition();
+            updateGameScore();
+        }
+
+        function closeLandingGame() {
+            gameActive = false;
+            document.getElementById('landing-game-container').style.display = 'none';
+            document.querySelectorAll('.game-card').forEach(card => {
+                card.style.display = 'block';
+            });
+        }
+
+        function handleLandingGameKey(e) {
+            if (!gameActive) return;
+            
+            const step = 5;
+            
+            switch(e.key) {
+                case 'ArrowUp':
+                    planePosition.y = Math.max(10, planePosition.y - step);
+                    break;
+                case 'ArrowDown':
+                    planePosition.y = Math.min(90, planePosition.y + step);
+                    break;
+                case 'ArrowLeft':
+                    planePosition.x = Math.max(10, planePosition.x - step);
+                    break;
+                case 'ArrowRight':
+                    planePosition.x = Math.min(90, planePosition.x + step);
+                    break;
+            }
+            
+            updatePlanePosition();
+            checkLanding();
+        }
+
+        function updatePlanePosition() {
+            const planeControl = document.getElementById('plane-control');
+            planeControl.style.left = `${planePosition.x}%`;
+            planeControl.style.top = `${planePosition.y}%`;
+        }
+
+        function checkLanding() {
+            // El área de aterrizaje es aproximadamente x: 40-60%, y: 70-90%
+            if (planePosition.x >= 40 && planePosition.x <= 60 && 
+                planePosition.y >= 70 && planePosition.y <= 90) {
+                
+                landingScore += 10;
+                updateGameScore();
+                
+                // Mensaje de éxito
+                document.getElementById('game-instruction').innerHTML = 
+                    '<span style="color: green; font-weight: bold;">¡Aterrizaje perfecto! +10 puntos</span>';
+                
+                // Reposicionar avión para nuevo intento
+                setTimeout(() => {
+                    planePosition = {x: 50, y: 20};
+                    updatePlanePosition();
+                    document.getElementById('game-instruction').textContent = 
+                        'Usa las teclas de flecha para aterrizar el avión en la pista';
+                }, 1000);
+            }
+        }
+
+        function updateGameScore() {
+            document.getElementById('score-value').textContent = landingScore;
+        }
+
+        // Funciones de reservas
+        function updateFlightOptions() {
+            const flightType = document.getElementById('flight-type').value;
+            const timeSelect = document.getElementById('flight-time');
+            
+            timeSelect.innerHTML = '<option value="">Selecciona hora de despegue</option>';
+            
+            let timeSlots = [];
+            
+            if (flightType === 'regular' || flightType === 'workshop') {
+                timeSlots = ['09:00', '10:30', '12:00', '14:00', '15:30', '17:00'];
+            } else {
+                timeSlots = ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00'];
+            }
+            
+            timeSlots.forEach(time => {
+                const option = document.createElement('option');
+                option.value = time;
+                option.textContent = time;
+                timeSelect.appendChild(option);
+            });
+        }
+
+        function submitFlightPlan(event) {
+            event.preventDefault();
+            
+            const flightType = document.getElementById('flight-type').value;
+            const flightDate = document.getElementById('flight-date').value;
+            const flightTime = document.getElementById('flight-time').value;
+            const pilotName = document.getElementById('pilot-name').value;
+            
+            // Mensaje de confirmación con terminología aeronáutica
+            const flightTypeNames = {
+                'regular': 'Vuelo Regular',
+                'workshop': 'Vuelo de Entrenamiento',
+                'health': 'Vuelo Médico',
+                'psychology': 'Vuelo de Navegación',
+                'maintenance': 'Mantenimiento'
+            };
+            
+            alert(`¡Plan de Vuelo Aprobado!\n\n✈️ Tipo: ${flightTypeNames[flightType] || flightType}\n📅 Fecha: ${flightDate}\n🕐 Hora: ${flightTime}\n👨‍✈️ Piloto: ${pilotName}\n\nSu plan de vuelo ha sido enviado a Control de Tráfico Aéreo. Recibirá confirmación pronto.`);
+            
+            // Reiniciar formulario
+            document.getElementById('bookingForm').reset();
+            updateFlightOptions();
+        }
+
+        // Funciones de usuario
+        function loginUser(event) {
+            event.preventDefault();
+            const callsign = document.getElementById('login-callsign').value;
+            
+            alert(`¡Despegue Autorizado!\n\nBienvenido a bordo, ${callsign}.\n\nRedirigiendo a la cabina de mando...`);
+            closeModal('login-modal');
+        }
+
+        function registerUser(event) {
+            event.preventDefault();
+            const pilotName = document.getElementById('register-pilot').value;
+            const licenseType = document.getElementById('register-license').value;
+            
+            const licenseNames = {
+                'student': 'Piloto Estudiante',
+                'copilot': 'Copiloto'
+            };
+            
+            alert(`¡Licencia de Piloto Emitida!\n\n👨‍✈️ Piloto: ${pilotName}\n📜 Licencia: ${licenseNames[licenseType] || licenseType}\n\nSu licencia ha sido procesada. ¡Buen vuelo!`);
+            closeModal('register-modal');
+        }
+
+        // Funciones de utilidad
+        function boardFlight(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (course) {
+                alert(`¡Abordaje Confirmado!\n\nVuelo: ${course.name}\n\nPor favor, diríjase a la puerta de embarque. El despegue está programado pronto.`);
+            }
+        }
+
+        function viewFlightDetails(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (course) {
+                alert(`✈️ Detalles del Vuelo\n\nDestino: ${course.name}\n\nDescripción: ${course.description}\n\nDuración: ${course.duration}\n\nEdad recomendada: ${course.age}\n\nTripulación: Instructores certificados\n\nEquipaje permitido: Materiales de aprendizaje`);
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            const targetId = sectionId.startsWith('#') ? sectionId.substring(1) : sectionId;
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Funciones de modal
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Otros juegos (simulados)
+        function openFlightSimulator() {
+            alert("🛫 Iniciando Simulador de Vuelo...\n\nControles:\n- Teclas de flecha: Control de alerones y elevadores\n- Espacio: Encender/Apagar motor\n- C: Cambiar vista de cámara\n\n¡Prepárate para despegar!");
+        }
+
+        function openBaggageGame() {
+            alert("🧳 Iniciando Juego de Clasificación de Equipaje...\n\nClasifica el equipaje en las cintas transportadoras correctas según su destino. ¡Cuidado con los objetos peligrosos!");
+        }
+
+        function openAircraftDesign() {
+            alert("🎨 Iniciando Estudio de Diseño de Aeronaves...\n\nDiseña tu propio avión seleccionando:\n- Tipo de fuselaje\n- Ala y configuración\n- Motores\n- Colores y decoración\n\n¡Crea la aeronave de tus sueños!");
+        }
+    </script>
+</body>
+</html>

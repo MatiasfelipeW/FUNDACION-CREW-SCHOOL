@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antioquia Sueña - Lanzamiento 10 Enero 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --verde-antioquia: #00843D;
+            --verde-claro: #00A859;
+            --verde-oscuro: #00612C;
+            --blanco: #FFFFFF;
+            --blanco-hueso: #F8F9FA;
+            --gris-claro: #E9ECEF;
+            --negro: #1A1A1A;
+            --sombra: rgba(0, 132, 61, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--blanco-hueso);
+            color: var(--negro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--verde-antioquia) 0%, var(--verde-oscuro) 100%);
+            color: var(--blanco);
+            padding: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--blanco);
+        }
+        
+        .logo span {
+            color: var(--blanco-hueso);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--blanco-hueso);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--blanco);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(0, 100, 45, 0.9), rgba(0, 97, 44, 0.9)), url('https://images.unsplash.com/photo-1580137189272-c9379f8864fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--blanco);
+            text-align: center;
+            padding: 120px 0;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero h1 span {
+            color: var(--blanco-hueso);
+            display: block;
+        }
+        
+        .countdown-title {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        
+        /* COUNTDOWN */
+        .countdown-container {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .countdown-item {
+            background-color: var(--blanco);
+            color: var(--verde-oscuro);
+            border-radius: 10px;
+            padding: 20px 15px;
+            min-width: 120px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            display: block;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 5px;
+            display: block;
+        }
+        
+        .launch-info {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        .launch-info i {
+            margin-right: 10px;
+        }
+        
+        /* ANTIOQUIA SECTION */
+        #antioquia {
+            padding: 100px 0;
+            background-color: var(--blanco);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--verde-oscuro);
+            margin-bottom: 10px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--verde-claro);
+            margin-bottom: 60px;
+            font-weight: 500;
+        }
+        
+        .antioquia-section {
+            background: linear-gradient(135deg, var(--blanco) 0%, var(--gris-claro) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px var(--sombra);
+            border: 2px solid var(--verde-antioquia);
+            position: relative;
+        }
+        
+        .antioquia-content {
+            padding: 60px;
+            position: relative;
+        }
+        
+        .coming-soon {
+            display: inline-block;
+            background-color: var(--verde-antioquia);
+            color: var(--blanco);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 132, 61, 0.3);
+        }
+        
+        .antioquia-title {
+            font-size: 3rem;
+            color: var(--verde-oscuro);
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+        
+        .antioquia-title span {
+            color: var(--verde-claro);
+            position: relative;
+        }
+        
+        .antioquia-title span::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(0, 168, 89, 0.2);
+            bottom: 5px;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .antioquia-text-container {
+            margin-bottom: 40px;
+        }
+        
+        .antioquia-text-container p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #444;
+        }
+        
+        /* MUNICIPIOS */
+        .municipios-container {
+            background-color: rgba(0, 132, 61, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            border-left: 5px solid var(--verde-antioquia);
+        }
+        
+        .municipios-title {
+            font-size: 1.8rem;
+            color: var(--verde-oscuro);
+            margin-bottom: 15px;
+        }
+        
+        .municipios-description {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        
+        .municipios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .municipio-item {
+            background-color: var(--blanco);
+            border: 2px solid var(--verde-claro);
+            color: var(--verde-oscuro);
+            padding: 15px 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .municipio-item:hover {
+            background-color: var(--verde-claro);
+            color: var(--blanco);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 132, 61, 0.2);
+        }
+        
+        /* BUTTON */
+        .dream-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--verde-claro) 0%, var(--verde-oscuro) 100%);
+            color: var(--blanco);
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 8px 25px rgba(0, 132, 61, 0.3);
+        }
+        
+        .dream-btn i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .dream-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 132, 61, 0.4);
+            background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-claro) 100%);
+        }
+        
+        /* FEATURES SECTION */
+        .features {
+            padding: 100px 0;
+            background-color: var(--gris-claro);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background-color: var(--blanco);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--verde-claro);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 132, 61, 0.15);
+        }
+        
+        .feature-icon {
+            background-color: rgba(0, 168, 89, 0.1);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+        
+        .feature-icon i {
+            font-size: 2.5rem;
+            color: var(--verde-claro);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: var(--verde-oscuro);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: #555;
+        }
+        
+        /* FOOTER */
+        footer {
+            background-color: var(--verde-oscuro);
+            color: var(--blanco);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--blanco-hueso);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--verde-claro);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column p, .footer-column li {
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li i {
+            margin-right: 10px;
+            color: var(--verde-claro);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--blanco);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--verde-claro);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* ANIMATIONS */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .antioquia-title {
+                font-size: 2.5rem;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+            }
+            
+            .countdown-item {
+                min-width: 100px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .antioquia-content {
+                padding: 40px 25px;
+            }
+            
+            .antioquia-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px 10px;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+            
+            .municipios-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .feature-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-plane-departure"></i>
+                <span>ANTIOQUIA SUEÑA</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#antioquia">El Proyecto</a></li>
+                    <li><a href="#features">Características</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <h1>ANTIOQUIA <span>SUEÑA</span></h1>
+            <h1>ANTIOQUIA <span>VUELA</span></h1>
+            
+            <p class="countdown-title">Lanzamiento oficial en:</p>
+            
+            <div class="countdown-container">
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">00</span>
+                        <span class="countdown-label">Días</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">00</span>
+                        <span class="countdown-label">Horas</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">00</span>
+                        <span class="countdown-label">Minutos</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">00</span>
+                        <span class="countdown-label">Segundos</span>
+                    </div>
+                </div>
+                
+                <p class="launch-info">
+                    <i class="fas fa-calendar-alt"></i> 10 de Enero, 2026 - 4:00 PM Hora de Bogotá
+                </p>
+            </div>
+            
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 30px auto;">
+                Un proyecto educativo que llevará la metodología Crew School a todo el departamento de Antioquia. 
+                Un aeropuerto educativo itinerante que visitará municipios y comunidades rurales.
+            </p>
+        </div>
+    </section>
+
+    <!-- ANTIOQUIA SECTION -->
+    <section id="antioquia" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuevo Destino: Antioquia</h2>
+            <div class="section-subtitle">Próximo despegue de sueños</div>
+            
+            <div class="antioquia-section" id="antioquiaSection">
+                <div class="antioquia-content">
+                    <div class="coming-soon">Próximamente 2026</div>
+                    <h2 class="antioquia-title">Antioquia <span>Sueña</span>, Antioquia <span>Vuela</span></h2>
+                    
+                    <div class="antioquia-text-container">
+                        <p>Estamos preparando un nuevo proyecto educativo que llevará la metodología Crew School a todo el departamento de Antioquia. Un aeropuerto educativo itinerante que visitará municipios y comunidades rurales.</p>
+                        
+                        <p>Nuestro objetivo es crear experiencias educativas aéreas que inspiren a niños y jóvenes de toda Antioquia a soñar en grande y alcanzar nuevas alturas. Con enfoque especial en municipios con menor acceso a oportunidades educativas.</p>
+                    </div>
+                    
+                    <!-- MUNICIPIOS DESTACADOS - MEJORADO -->
+                    <div class="municipios-container">
+                        <h3 class="municipios-title">Municipios Prioritarios</h3>
+                        <p class="municipios-description">Iniciaremos en Andes, Jardín, Jericó y otros municipios del suroeste antioqueño, expandiéndonos gradualmente a toda la región.</p>
+                        
+                        <div class="municipios-grid">
+                            <div class="municipio-item">Andes</div>
+                            <div class="municipio-item">Jardín</div>
+                            <div class="municipio-item">Jericó</div>
+                            <div class="municipio-item">Concordia</div>
+                            <div class="municipio-item">Hispania</div>
+                            <div class="municipio-item">Támesis</div>
+                            <div class="municipio-item">Fredonia</div>
+                            <div class="municipio-item">Urrao</div>
+                        </div>
+                    </div>
+                    
+                    <button class="dream-btn" id="dreamBtn">
+                        <i class="fas fa-plane"></i> CONOCE ESTE SUEÑO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Nuestro Enfoque Educativo</h2>
+            <div class="section-subtitle">Metodología innovadora para inspirar a las nuevas generaciones</div>
+            
+            <div class="features-grid">
+                <div class="feature-card floating">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Itinerante</h3>
+                    <p>Llevamos la experiencia educativa aérea directamente a los municipios, sin que los niños tengan que desplazarse largas distancias.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Inclusivo</h3>
+                    <p>Enfocado especialmente en comunidades rurales y municipios con menor acceso a oportunidades educativas de calidad.</p>
+                </div>
+                
+                <div class="feature-card floating" style="animation-delay: 1s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Inspirador</h3>
+                    <p>Experiencias prácticas que despiertan la curiosidad y motivan a los jóvenes a soñar con profesiones STEM y aeronáuticas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Antioquia Sueña</h3>
+                    <p>Un proyecto educativo innovador que llevará experiencias aéreas educativas a todos los municipios de Antioquia, inspirando a niños y jóvenes a alcanzar nuevas alturas.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Información de Lanzamiento</h3>
+                    <ul>
+                        <li><i class="far fa-calendar-check"></i> Fecha: 10 de Enero, 2026</li>
+                        <li><i class="far fa-clock"></i> Hora: 4:00 PM</li>
+                        <li><i class="fas fa-globe-americas"></i> Zona Horaria: Bogotá</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Cobertura: Todo Antioquia</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@antioquiasuena.edu.co</li>
+                        <li><i class="fas fa-phone"></i> +57 (4) 123 4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Medellín, Antioquia</li>
+                        <li><i class="fas fa-plane"></i> Aeropuerto Educativo Itinerante</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Antioquia Sueña. Todos los derechos reservados. Próximo lanzamiento: 10 de Enero, 2026.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown para 10 de Enero 2026, 4:00 PM hora de Bogotá (UTC-5)
+        function updateCountdown() {
+            const launchDate = new Date('January 10, 2026 16:00:00 GMT-0500').getTime();
+            const now = new Date().getTime();
+            const timeLeft = launchDate - now;
+            
+            if (timeLeft < 0) {
+                document.getElementById('countdown').innerHTML = '<div style="font-size: 2rem; font-weight: 700;">¡EL PROYECTO HA DESPEGADO!</div>';
+                return;
+            }
+            
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Actualizar el contador cada segundo
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Llamada inicial
+        
+        // Botón interactivo
+        document.getElementById('dreamBtn').addEventListener('click', function() {
+            alert('¡Pronto podrás conocer todos los detalles de este sueño! El sitio estará completamente disponible el 10 de Enero de 2026 a las 4:00 PM.');
+        });
+        
+        // Efecto de scroll suave para los enlaces del menú
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Efecto interactivo para los municipios
+        document.querySelectorAll('.municipio-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const municipio = this.textContent;
+                alert(`¡${municipio} será uno de los primeros municipios en recibir el aeropuerto educativo itinerante!`);
+            });
+        });
+        
+        // Efecto de aparición al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Aplicar a las secciones principales
+        document.querySelectorAll('.antioquia-section, .features-grid').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

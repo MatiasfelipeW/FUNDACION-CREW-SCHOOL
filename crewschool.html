@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crew School Fundación</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- FONDO DE AVIONES DE PAPEL CON CIELO Y PASTO -->
+    <div id="paper-planes-bg">
+        <!-- Suelo con pasto -->
+        <div class="grass-ground"></div>
+        
+        <!-- Sol en el cielo -->
+        <div class="sky-sun"></div>
+        
+        <!-- Los aviones de papel se generarán dinámicamente con JavaScript -->
+        <!-- Las nubes se generarán dinámicamente con JavaScript -->
+    </div>
+    
+    <!-- Preloader con Video -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <!-- Título principal arriba -->
+            <div class="main-title">
+                <span>CREW</span>
+                <span>SCHOOL</span>
+                <span>FUNDACION</span>
+            </div>
+            
+            <!-- Sol animado -->
+            <div class="sun"></div>
+            
+            <!-- Nubes decorativas -->
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            
+            <!-- Contenedor principal -->
+            <div class="airplane-container">
+                <!-- Círculo de trayectoria -->
+                <div class="flight-path"></div>
+                
+                <!-- Anillo de progreso -->
+                <div class="progress-ring">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="progress-circle" cx="50" cy="50" r="45" />
+                        <circle class="progress-circle-fill" cx="50" cy="50" r="45" />
+                    </svg>
+                </div>
+                
+                <!-- Video en el centro - SIN CONTROLES -->
+                <div class="logo-center">
+                    <div class="video-container">
+                        <!-- Video para el preloader - SIN CONTROLES -->
+                        <video class="preloader-video" id="preloaderVideo" autoplay loop muted playsinline>
+                            <!-- CAMBIA ESTA RUTA POR TU VIDEO -->
+                            <source src="MEDIA/IMG_4931.MOV" type="video/mp4">
+                            <source src="MEDIA/IMG_4931.webm" type="video/webm">
+                            <!-- Si el video no carga, mostrar placeholder -->
+                            Tu navegador no soporta el elemento de video.
+                        </video>
+                    </div>
+                </div>
+                
+                <!-- Logo Crew School orbitando - REEMPLAZA CON TU LOGO -->
+                <div class="airplane-orbit">
+                    <img src="MEDIA/NFCS.png" alt="Logo Crew School" class="airplane-orbit-img" id="orbitLogo">
+                </div>
+            </div>
+            
+            <!-- Texto de carga -->
+            <div class="loading-text">
+
+            </div>
+            <p>Experiencias en educación, arte, ciencia y tecnología</p>
+        </div>
+    </div>
+    
+    <!-- HEADER - CON LOGO CREW SCHOOL Y NAVEGACIÓN TEMÁTICA -->
+    <header>
+        <div class="logo-header">
+            <!-- Logo Crew School en el header -->
+            <img src="MEDIA/NFCS.png" alt="Logo Crew School" class="logo-header-img" id="headerLogo">
+            <div class="logo-text-header">Crew<span>School</span> Fundación</div>
+        </div>
+        
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <!-- Overlay para menú móvil -->
+        <div class="menu-overlay" id="menuOverlay"></div>
+        
+        <nav>
+            <ul id="navMenu">
+                <li><a href="#inicio" class="active">Inicio</a></li>
+                <li><a href="#mucura">Proyecto Mucura</a></li>
+                <li><a href="#antioquia">Antioquia Sueña</a></li>
+                <li><a href="#donaciones">Donaciones</a></li>
+                <li><a href="#fundador">Fundador</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- MAIN -->
+    <main>
+        <div class="main-content" id="mainContent">
+            <!-- Sección Inicio -->
+            <section id="inicio" class="section">
+                <div class="logo-main-section">
+                    <div class="logo-container">
+                        <div class="logo">
+                            <div class="logo-icon">
+                                <!-- Logo Crew School -->
+                                <img src="MEDIA/NFCS.png" alt="Logo CrewSchool" class="custom-logo" id="mainLogo">
+                            </div>
+                            <div class="logo-text">Crew<span>School</span></div>
+                        </div>
+                        <p>Fundación Aeropuerto Educativo</p>
+                    </div>
+      
+                    <div class="section-content">
+                        <div class="text-white-with-bg">
+                            <p>¡Acompáñanos! Nuestro aeropuerto educativo está creciendo junto a nuestras comunidades y a cada uno de nuestros jóvenes. ¡Súmate y hagamos la diferencia!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CARRUSEL DE IMÁGENES MEJORADO -->
+                <div class="carousel-section">
+                    <h2 class="section-subtitle">APADRINA UN SUEÑO</h2>
+                    <div class="carousel-container">
+                        <div class="carousel-slide" id="carouselSlide">
+                            <!-- Imágenes del carrusel - Clasificadas por dimensión -->
+                            <img src="MEDIA/Apadrina.jpg" alt="Apadrina un niño - Crew School" id="slide1" class="vertical">
+                            <img src="MEDIA/Apadrina 2.jpg" alt="Crew School en acción" id="slide3" class="vertical">
+                            <img src="MEDIA/Apadrina 3(1).jpg" alt="Futuros pilotos - Crew School" id="slide4" class="vertical">
+                        </div>
+                        
+                        <!-- Botones de navegación -->
+                        <button class="carousel-btn prev" id="prevBtn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-btn next" id="nextBtn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        
+                        <!-- Indicadores/puntos -->
+                        <div class="carousel-dots" id="carouselDots">
+                            <!-- Los puntos se generan automáticamente con JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tarjetas de impacto MEJORADAS -->
+                <div class="info-cards">
+                    <div class="info-card" id="impactCard1">
+                        <div class="card-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="card-title">IMPACTO EDUCATIVO</h3>
+                        <div class="card-content">
+                            <p>Educación Disruptiva para el Futuro
+Implementamos metodologías innovadoras que rompen con la educación tradicional, combinando arte, ciencia y tecnología. A través de experiencias aéreas, talleres itinerantes y proyectos STEAM, hemos transformado la vida de más de 2,000 niños y jóvenes, despertando vocaciones científicas y tecnológicas mientras desarrollamos habilidades para el siglo XXI.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card" id="impactCard2">
+                        <div class="card-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="card-title">IMPACTO SOCIAL</h3>
+                        <div class="card-content">
+                            <p>Transformando Comunidades Vulnerables
+Trabajamos con poblaciones en situación de vulnerabilidad en Antioquia y la Isla de Mucura, promoviendo equidad e inclusión social. Nuestros programas de apadrinamiento, brigadas de salud y desarrollo comunitario han impactado a más de 500 familias, brindando acceso a servicios básicos, oportunidades económicas y acompañamiento integral para romper ciclos de pobreza.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card" id="impactCard3">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="card-title">IMPACTO COMUNITARIO</h3>
+                        <div class="card-content">
+                            <p>Fortalecimiento del Tejido Social
+Empoderamos comunidades enteras a través de programas de liderazgo, emprendimiento y conservación ambiental. En la Isla de Mucura, hemos capacitado a 50 mujeres en turismo sostenible, establecido alianzas con 15 organizaciones locales y desarrollado proyectos de economía circular que generan empleo y protegen los ecosistemas marinos del Caribe colombiano.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tarjetas de Misión, Visión y Valores -->
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="card-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="card-title">Misión</h3>
+                        <div class="card-content">
+                            <p>Transformar la educación a través de experiencias disruptivas que inspiran a niños y jóvenes a alcanzar sus sueños más altos, promoviendo inclusión, innovación y desarrollo comunitario.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="card-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="card-title">Visión 2030</h3>
+                        <div class="card-content">
+                            <p>Ser la fundación educativa líder en Latinoamérica, con presencia en 5 países, impactando a más de 50,000 niños y jóvenes anualmente a través de experiencias transformadoras.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="card-title">Valores</h3>
+                        <div class="card-content">
+                            <p><strong>Innovación:</strong> Romper paradigmas<br>
+                            <strong>Inclusión:</strong> Educación para todos<br>
+                            <strong>Integridad:</strong> Transparencia total<br>
+                            <strong>Impacto:</strong> Resultados medibles</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- NUEVO CONTENEDOR PARA LAS DOS SECCIONES HORIZONTALES -->
+            <div class="sections-horizontal-container">
+                <!-- SECCIÓN: PROYECTO MUCURA - MODIFICADA -->
+                <section id="mucura" class="section">
+                    <h2 class="section-title">Proyecto #Islamucura</h2>
+          
+                    
+                    <div class="mucura-section">
+                        <div class="mucura-content">
+                            <div class="project-tag">#IslaMucura</div>
+                            <h2 class="island-title">Isla Mucura, Colombia</h2>
+                            
+                            <div class="text-white-with-bg">
+                                <p>Un proyecto integral de desarrollo comunitario que combina atención médica, turismo sostenible, conservación ambiental y empoderamiento social en una de las joyas del Caribe colombiano.</p>
+                            </div>
+                            <div class="text-white-with-bg">
+                                <p>Desde 2022, Crew School Fundación ha estado trabajando con la comunidad de la Isla de Mucura para mejorar las condiciones de vida, educación y oportunidades económicas de sus habitantes.</p>
+                            </div>
+                            
+                            <!-- Video del proyecto -->
+                            <div class="video-container-mucura">
+                                <iframe class="mucura-video" src="https://www.youtube.com/embed/xbuIB7ucJ1A" title="Proyecto Mucura" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            
+                            <!-- Botones de acción simplificados -->
+                            <div class="action-buttons">
+                                <a href="https://www.google.com/maps/place/Isla+Múcura/@9.8028364,-76.1672051,11z/data=!4m6!3m5!1s0x8e58a146b4224e93:0xd3fb74c918c3435a!8m2!3d9.8028364!4d-76.1672051!16s%2Fg%2F1tdcnnwy?entry=ttu" target="_blank" class="action-btn btn-primary">
+                                    <i class="fas fa-map-marked-alt"></i> Ver Mapa de la Isla
+                                </a>
+                                <a href="islamucura.html" class="action-btn btn-flight">
+                                    <span class="plane-icon">✈️</span> DESPEGUE A MUCURA
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- ============================================== -->
+                <!-- SECCIÓN: ANTIOQUIA SUEÑA - REDISEÑADA CON ESTILO FORMAL -->
+                <!-- ============================================== -->
+                <section id="antioquia" class="section">
+                    <h2 class="section-title">Nuevo Destino: Antioquia</h2>
+                    
+                    <div class="antioquia-section" id="antioquiaSection">
+                        <div class="antioquia-content">
+                            <div class="coming-soon">Próximamente 2026</div>
+                            <h2 class="antioquia-title">Antioquia Sueña<br><span>Antioquia Vuela</span></h2>
+                            
+                            <div class="antioquia-text-container">
+                                <p>Estamos preparando un nuevo proyecto educativo que llevará la metodología Crew School a todo el departamento de Antioquia. Un aeropuerto educativo itinerante que visitará municipios y comunidades rurales.</p>
+                                
+                                <p>Nuestro objetivo es crear experiencias educativas aéreas que inspiren a niños y jóvenes de toda Antioquia a soñar en grande y alcanzar nuevas alturas. Con enfoque especial en municipios con menor acceso a oportunidades educativas.</p>
+                            </div>
+                                
+                            <!-- Botón principal -->
+                            <a href="antioquavuelaysueña.html" class="dream-btn" id="dreamBtn">
+                                <i class="fas fa-plane"></i> CONOCE ESTE SUEÑO
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- SECCIÓN: DONACIONES -->
+            <section id="donaciones" class="section">
+                <div class="donaciones-minimalista">
+                    <h2 class="section-title">Aporta & Únete</h2>
+                    
+                    <div class="donaciones-grid">
+                        <!-- Columna de imagen (izquierda) con corazones -->
+                        <div class="donaciones-img">
+                            <div class="corazones-container">
+                                <!-- Corazones que flotan alrededor -->
+                                <div class="corazon corazon-1">❤️</div>
+                                <div class="corazon corazon-2">💖</div>
+                                <div class="corazon corazon-3">💗</div>
+                                <div class="corazon corazon-4">💓</div>
+                                <div class="corazon corazon-5">💕</div>
+                                <div class="corazon corazon-6">💝</div>
+                                <div class="corazon corazon-7">💞</div>
+                                <div class="corazon corazon-8">💘</div>
+                            </div>
+                            <img src="MEDIA/CS REM.png" 
+                                 alt="Niño sonriendo que recibe apoyo educativo" 
+                                 class="imagen-donacion">
+                        </div>
+                        
+                        <!-- Columna de contenido (derecha) -->
+                        <div class="donaciones-content">
+                            <p class="donaciones-lead">Tu apoyo transforma vidas. Cada contribución marca la diferencia.</p>
+                            
+                            <div class="opciones-grid">
+                                <div class="opcion-card">
+                                    <h3 class="opcion-title">💝 Aporte económico</h3>
+                                    <p class="opcion-text">Financia materiales educativos, talleres y programas para niños y jóvenes.</p>
+                                </div>
+                                
+                                <div class="opcion-card">
+                                    <h3 class="opcion-title">🤝 Voluntariado</h3>
+                                    <p class="opcion-text">Aporta tus conocimientos, tiempo y energía directamente en nuestros proyectos.</p>
+                                    <p class="opcion-highlight">Tu tiempo y talento son invaluables.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="donaciones-cta">
+                                <!-- Botón con enlace a donations.html -->
+                                <a href="donations.html" class="btn-amoroso">
+                                    <span class="btn-text">Más información</span>
+                                    <span class="btn-heart">💖</span>
+                                </a>
+                                <p class="cta-note">Descubre todas las formas en que puedes ayudar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: FUNDADOR - REDISEÑADA -->
+            <section id="fundador" class="section">
+                <div class="founder-section">
+                    <!-- Contenedor principal con dos columnas -->
+                    <div class="founder-container">
+                        <!-- Columna izquierda: Texto -->
+                        <div class="founder-text">
+                            <div class="founder-title-container">
+                                <h2 class="section-title">Nuestro Capitán Fundador</h2>
+                                <div class="founder-badges">
+                                    <span class="badge badge-pilot"><i class="fas fa-plane"></i> Capitán Piloto</span>
+                                    <span class="badge badge-educator"><i class="fas fa-graduation-cap"></i> Educador</span>
+                                    <span class="badge badge-leader"><i class="fas fa-flag"></i> Líder Social</span>
+                                </div>
+                            </div>
+                            
+                            <div class="text-white-with-bg founder-intro">
+                                <span class="founder-name-highlight">SANTIAGO CASTAÑEDA OLAYA</span> Desde Andes, Antioquia, Santiago emprendió un viaje transformador: fundó Crew School, creó cabildos juveniles, colaboró con UNICEF y llegó hasta la ONU. Su brújula siempre apunta a la educación como camino para cambiar el mundo.
+                            </div>
+                            
+                            <!-- Logros destacados -->
+                            <div class="founder-achievements">
+                                <h3 class="achievements-title">Trayectoria de Impacto</h3>
+                                
+                                <div class="achievement-item">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-school"></i>
+                                    </div>
+                                    <div class="achievement-text">
+                                        <h4>Fundador de Crew School</h4>
+                                        <p>Organización educativa con sede en Andes, Antioquia</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="achievement-item">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-hands-helping"></i>
+                                    </div>
+                                    <div class="achievement-text">
+                                        <h4>Voluntario de UNICEF Colombia</h4>
+                                        <p>Para los departamentos de Antioquia y Chocó</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="achievement-item">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-globe-americas"></i>
+                                    </div>
+                                    <div class="achievement-text">
+                                        <h4>Delegado de Colombia ante la ONU</h4>
+                                        <p>Miembro de The Youth Assembly</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="achievement-item">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="achievement-text">
+                                        <h4>Liderazgo Juvenil</h4>
+                                        <p>Fundador de Creemos Cabildo y cofundador de la Plataforma Municipal de Juventud</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Columna derecha: Foto -->
+                        <div class="founder-photo">
+                            <div class="photo-frame">
+                                <!-- AQUÍ DEBES COLOCAR TU FOTO SIN FONDO -->
+                                <img src="MEDIA/SANTIAGO CW.png" alt="Santiago Castañeda Olaya - Fundador de Crew School" class="founder-img">
+                                
+                                <!-- Elementos decorativos aeronáuticos -->
+                                <div class="photo-decoration plane-decoration">
+                                    <i class="fas fa-paper-plane"></i>
+                                </div>
+                                <div class="photo-decoration cloud-decoration">
+                                    <i class="fas fa-cloud"></i>
+                                </div>
+                                <div class="photo-decoration star-decoration">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                
+                                <!-- Nombre completo arriba de la foto -->
+                                <div class="founder-photo-title">
+                                    <h3>SANTIAGO CASTAÑEDA OLAYA</h3>
+                                    <p class="founder-subtitle">Fundador & Líder Educativo</p>
+                                </div>
+                                
+                                <div class="photo-caption">
+                                    <p><i class="fas fa-map-marker-alt"></i> Andes, Antioquia</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Mini tarjetas informativas al lado de la foto -->
+                            <div class="founder-minicards">
+                                <div class="minicard">
+                                    <div class="minicard-icon">
+                                        <i class="fas fa-plane-departure"></i>
+                                    </div>
+                                    <div class="minicard-content">
+                                        <h4>Piloto & Educador</h4>
+                                        <p>Combina su pasión por la aviación con la transformación educativa</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="minicard">
+                                    <div class="minicard-icon">
+                                        <i class="fas fa-seedling"></i>
+                                    </div>
+                                    <div class="minicard-content">
+                                        <h4>Semilla de Cambio</h4>
+                                        <p>Desde los 16 años trabajando por la juventud antioqueña</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-icons">
+                <a href="https://facebook.com/crewschool" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://instagram.com/crewschool" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://twitter.com/crewschool" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://youtube.com/crewschool" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://linkedin.com/company/crewschool" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <div class="copyright">
+                © 2023 Crew School Fundación. Todos los derechos reservados.<br>
+                Transformando la educación a través del arte, la ciencia y la tecnología.<br>
+                <small style="opacity: 0.7; font-size: 0.8rem;">NIT: 900.123.456-7 | Correo: info@crewschool.org | Tel: +57 300 123 4567</small>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- BOTÓN HANGAR VIRTUAL -->
+    <a href="hangarvirtual.html" class="hangar-virtual-btn">
+        <div class="hangar-container">
+            <!-- Badge de notificación -->
+            <div class="hangar-badge">
+                <i class="fas fa-book"></i>
+            </div>
+            
+            <!-- Rayos de luz -->
+            <div class="hangar-light"></div>
+            
+            <!-- Nubes -->
+            <div class="hangar-cloud cloud-1"></div>
+            <div class="hangar-cloud cloud-2"></div>
+            
+            <!-- Techo del hangar -->
+            <div class="hangar-roof"></div>
+            
+            <!-- Edificio del hangar -->
+            <div class="hangar-building">
+                <!-- Ventanas iluminadas -->
+                <div class="hangar-window window-1"></div>
+                <div class="hangar-window window-2"></div>
+                <div class="hangar-window window-3"></div>
+                <div class="hangar-window window-4"></div>
+                
+                <!-- Puerta -->
+                <div class="hangar-door"></div>
+            </div>
+            
+            <!-- Avión animado -->
+            <div class="hangar-plane">
+                <div class="plane-body"></div>
+                <div class="plane-wings"></div>
+                <div class="plane-tail"></div>
+                <div class="plane-propeller">
+                    <div class="propeller-blade"></div>
+                    <div class="propeller-blade"></div>
+                    <div class="propeller-blade"></div>
+                    <div class="propeller-blade"></div>
+                </div>
+            </div>
+            
+            <!-- Texto del botón -->
+            <div class="hangar-text">
+                HANGAR VIRTUAL
+                <span>¡Entra a clases!</span>
+            </div>
+        </div>
+    </a>
+    
+    <!-- BOTÓN DE WHATSAPP -->
+    <a href="https://wa.me/573004265935?text=¡Hola!%20Vi%20la%20página%20de%20Crew%20School%20y%20me%20gustaría%20saber%20más%20sobre%20sus%20proyectos." 
+       target="_blank" 
+       class="whatsapp-btn">
+        <div class="whatsapp-container">
+            <!-- Notificación -->
+            <div class="whatsapp-notification">1</div>
+            
+            <!-- Anillos animados -->
+            <div class="whatsapp-ring"></div>
+            
+            <!-- Burbujas de chat -->
+            <div class="whatsapp-bubble bubble-1">¡Hola!</div>
+            <div class="whatsapp-bubble bubble-2">¿Cómo podemos</div>
+            <div class="whatsapp-bubble bubble-3">ayudarte?</div>
+            
+            <!-- Círculo principal -->
+            <div class="whatsapp-circle">
+                <i class="fab fa-whatsapp whatsapp-icon"></i>
+            </div>
+            
+            <!-- Texto -->
+            <div class="whatsapp-text">
+                WhatsApp
+                <span>+57 300 426 5935</span>
+            </div>
+        </div>
+    </a>
+    
+    <script src="java.js"></script>
+    <script>
+        // Asegurarse de que el desplazamiento suave funcione correctamente
+        document.addEventListener('DOMContentLoaded', function() {
+            // Manejar clics en enlaces del menú
+            const menuLinks = document.querySelectorAll('#navMenu a');
+            
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        // Desplazamiento suave
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80, // Ajustar para el header fijo
+                            behavior: 'smooth'
+                        });
+                        
+                        // Actualizar clase activa
+                        menuLinks.forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Cerrar menú móvil si está abierto
+                        const navMenu = document.getElementById('navMenu');
+                        const menuOverlay = document.getElementById('menuOverlay');
+                        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                        
+                        if (navMenu.classList.contains('active')) {
+                            navMenu.classList.remove('active');
+                            menuOverlay.classList.remove('active');
+                            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        }
+                    }
+                });
+            });
+            
+            // Manejar clic en el botón de menú móvil
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navMenu');
+            const menuOverlay = document.getElementById('menuOverlay');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                    menuOverlay.classList.toggle('active');
+                    this.innerHTML = navMenu.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+            }
+            
+            // Cerrar menú al hacer clic en el overlay
+            if (menuOverlay) {
+                menuOverlay.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                    this.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            }
+            
+            // Actualizar clase activa al hacer scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('.section');
+                const scrollPosition = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        menuLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + sectionId) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
